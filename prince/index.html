@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | Group 5 Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at center, #0a0f1a, #050810, #000);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    perspective:1000px;
+    cursor: default;
+  }
+
+  /* Floating particles */
+  .particle {
+    position:absolute;
+    background: rgba(0, 216, 255, 0.6);
+    border-radius:50%;
+    pointer-events:none;
+    opacity:0.6;
+    transition: transform 0.1s ease-out, opacity 0.3s ease;
+  }
+
+  /* Glowing center pulse */
+  .pulse {
+    position:absolute;
+    width:300px;
+    height:300px;
+    background: radial-gradient(circle, rgba(0,216,255,0.25), transparent 70%);
+    border-radius:50%;
+    filter:blur(80px);
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity:0.3; }
+    100% { transform: scale(1.4); opacity:0.8; }
+  }
+
+  /* Animated text */
+  .logo {
+    font-size:4em;
+    font-weight:700;
+    letter-spacing:5px;
+    background: linear-gradient(90deg, #00d8ff, #7af0ff, #00d8ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow: 0 0 40px rgba(0, 216, 255, 0.7);
+    opacity:0;
+    transform: translateY(40px) scale(0.95);
+    animation: fadeUp 1.5s ease forwards 0.5s, glowPulse 2s ease-in-out infinite alternate 2s;
+  }
+
+  @keyframes fadeUp { to { opacity:1; transform: translateY(0) scale(1); } }
+  @keyframes glowPulse { 0% { text-shadow:0 0 20px #00d8ff;} 100%{ text-shadow:0 0 50px #7af0ff,0 0 100px #00d8ff;} }
+
+  .subtitle {
+    font-size:1.3em;
+    color:#c5e5ff;
+    opacity:0;
+    transform:translateY(20px);
+    animation: fadeUp 1.5s ease forwards 1.5s;
+  }
+
+  /* Neon line reveal */
+  .line {
+    width:0%;
+    height:3px;
+    background: linear-gradient(90deg, transparent, #00d8ff, #7af0ff, transparent);
+    margin-top:25px;
+    border-radius:10px;
+    animation: expandLine 2s ease forwards 2s;
+  }
+  @keyframes expandLine { 100% { width:280px; } }
+
+  /* Progress bar + text */
+  .progress-text { font-size:0.9em; color:#7af0ff; margin-top:40px; opacity:0; animation: fadeUp 1.5s ease forwards 2.2s; }
+  .progress-bar { width:250px; height:8px; background: rgba(255,255,255,0.05); border-radius:10px; margin-top:8px; overflow:hidden; opacity:0; animation: fadeUp 1s ease forwards 2.4s; }
+  .progress { height:100%; width:0%; background:linear-gradient(90deg,#00d8ff,#7af0ff); border-radius:10px; animation: loadBar 4.5s ease-in-out forwards 2.5s; }
+  @keyframes loadBar { 0%{width:0%;} 100%{width:100%;} }
+
+  /* Enter button */
+  .enter-btn {
+    margin-top:60px; padding:14px 32px; border:none; border-radius:14px;
+    background: linear-gradient(90deg, #00d8ff, #7af0ff); color:#000; font-weight:700; cursor:pointer;
+    font-size:1.1em; box-shadow:0 0 25px rgba(0,216,255,0.5); opacity:0;
+    animation: fadeUp 1s ease forwards 6s; transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .enter-btn:hover { transform: scale(1.07); box-shadow:0 0 50px rgba(122,240,255,0.8); }
+
+  /* Fade-out transition */
+  .fade-out { opacity:0; transform:scale(1.1); filter:blur(12px); transition: all 1.5s ease; }
+</style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="pulse"></div>
+  <div class="particle" style="width:8px;height:8px;left:20%;bottom:0;"></div>
+  <div class="particle" style="width:6px;height:6px;left:50%;bottom:0;"></div>
+  <div class="particle" style="width:10px;height:10px;left:80%;bottom:0;"></div>
+  <div class="particle" style="width:5px;height:5px;left:35%;bottom:0;"></div>
+
+  <!-- Text content -->
+  <h1 class="logo">Group 5</h1>
+  <p class="subtitle">Innovators | Dreamers | Achievers</p>
+  <div class="line"></div>
+
+  <div class="progress-text">Loading Portfolio...</div>
+  <div class="progress-bar">
+    <div class="progress"></div>
+  </div>
+
+  <button class="enter-btn" onclick="enterSite()">Enter Our World</button>
+
+  <script>
+    // Redirect function
+    function enterSite() {
+      document.body.classList.add('fade-out');
+      setTimeout(()=>{ window.location.href="portfolio.html"; },1200);
+    }
+
+    // Auto redirect after animation
+    setTimeout(()=>{ enterSite(); },7000);
+
+    // Particle mouse effect
+    const particles = document.querySelectorAll('.particle');
+    document.addEventListener('mousemove', e => {
+      particles.forEach((p, i) => {
+        const speed = (i+1) * 0.025; // slightly smoother
+        const x = (window.innerWidth/2 - e.clientX) * speed;
+        const y = (window.innerHeight/2 - e.clientY) * speed;
+        p.style.transform = `translate(${x}px, ${y}px)`;
+        p.style.opacity = 0.4 + Math.random()*0.6; // subtle dynamic shimmer
+      });
+    });
+  </script>
+</body>
+</html>

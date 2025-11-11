@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group 5 — Premium Team Portfolio</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script defer src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<style>
+:root {
+  --bg-dark: #060a13;
+  --bg-darker: #020409;
+  --text-light: #ffffff;
+  --accent: #00d8ff;
+  --accent2: #7af0ff;
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(0,216,255,0.16);
+  --card-shadow: 0 12px 30px rgba(0,216,255,0.14);
+  --muted: rgba(255,255,255,0.75);
+  --radius: 16px;
+  --transition: 350ms cubic-bezier(.25,.8,.25,1);
+  --maxwidth: 1200px;
+}
+
+body.light-mode {
+  --bg-dark: #fff2f2;
+  --bg-darker: #ffe8e8;
+  --accent: #c20000;
+  --accent2: #ff4444;
+  --glass-border: rgba(179,0,0,0.18);
+  --card-shadow: 0 12px 30px rgba(179,0,0,0.12);
+  --muted: rgba(0,0,0,0.7);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at center, var(--bg-dark), var(--bg-darker));
+  color: var(--text-light);
+  transition: background 0.8s ease, color 0.8s ease;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Loader */
+#site-loader {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  z-index: 3000; transition: opacity .4s ease, visibility .4s ease;
+}
+#site-loader.hide { opacity: 0; visibility: hidden; }
+.loader-box {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  padding: 14px 24px; border-radius: 12px; box-shadow: var(--card-shadow);
+  animation: pulse 2s infinite ease-in-out;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9} }
+.loader-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #000; font-size: 16px;
+}
+.loader-text { font-weight: 700; color: #fff; letter-spacing: .5px; }
+
+/* Canvas */
+#particle-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; opacity: 0.9;
+  filter: blur(4px) saturate(140%);
+}
+
+/* Layout */
+.page { position: relative; z-index: 1; max-width: var(--maxwidth); margin: 28px auto; padding: 0 20px; }
+
+/* Navigation */
+nav {
+  position: sticky; top: 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  border-radius: 14px; padding: 12px 20px;
+  box-shadow: var(--card-shadow);
+  transition: all var(--transition);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; background: linear-gradient(90deg,var(--accent),var(--accent2)); color: #000; font-weight: 800;
+}
+.nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--text-light); text-decoration: none; font-weight: 600;
+  padding: 8px 16px; border-radius: 12px; transition: all .3s;
+}
+.nav-links a:hover { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: #000; }
+.mode-toggle { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-light); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 1fr 420px; gap: 32px; padding: 50px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); box-shadow: var(--card-shadow);
+  align-items: center; overflow: hidden; backdrop-filter: blur(14px);
+  animation: fadeIn .8s ease forwards;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(0,216,255,0.15), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.eyebrow {
+  padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem;
+  color: var(--accent); background: rgba(0,216,255,0.08);
+  display: inline-block; margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 3rem; line-height: 1.15; margin-bottom: 16px;
+  background: linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-size: 200% 200%; animation: gradientMove 6s ease infinite;
+}
+@keyframes gradientMove { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+.hero p { color: var(--muted); margin-bottom: 24px; font-size: 1.1rem; line-height:1.6; }
+
+.btn-ghost {
+  padding: 12px 22px; border-radius: 14px; border: 1px solid var(--glass-border);
+  background: transparent; color: var(--text-light); cursor: pointer;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.btn-ghost::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(120deg,var(--accent),var(--accent2),var(--accent),var(--accent2));
+  background-size: 300% 300%; filter: blur(14px); opacity: 0.7; z-index: -1; animation: neonFlow 3s linear infinite;
+  border-radius: 14px;
+}
+.btn-ghost:hover {
+  color: #000; transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 0 36px var(--accent), 0 0 56px var(--accent2), 0 0 72px var(--accent2);
+}
+
+/* Hero-right neon images */
+.hero-right { position: relative; }
+.photo-frame {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; padding: 10px;
+  background: rgba(255,255,255,0.05); border-radius: 14px; border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+}
+.frame-card { position: relative; overflow: hidden; border-radius: 14px; cursor:pointer; }
+.frame-card img {
+  width: 100%; height: 150px; object-fit: contain; border-radius: 10px;
+  border: 2px solid rgba(0,216,255,0.12);
+  transition: transform .5s ease, filter .5s ease, box-shadow .5s ease;
+}
+.frame-card::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(60deg,var(--accent),var(--accent2),var(--accent2),var(--accent));
+  background-size: 400% 400%; filter: blur(20px); z-index: 0;
+  opacity: 0.7; animation: neonFlow 5s linear infinite;
+}
+.frame-card:hover img {
+  transform: scale(1.18) rotate(-2deg); filter: brightness(1.25);
+  box-shadow: 0 0 32px var(--accent),0 0 56px var(--accent2),0 0 80px var(--accent2);
+}
+
+/* Team Section */
+.section { margin-top: 50px; padding: 36px; border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--card-shadow);
+}
+.section-title { font-size: 2rem; text-align: center; margin-bottom: 28px;
+  background: linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 28px; }
+.member {
+  background: var(--glass); border-radius: 14px; border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow); overflow: hidden; position: relative;
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+.member::before {
+  content: ""; position: absolute; inset: 0; border-radius: 14px;
+  padding: 2px; background: linear-gradient(90deg,var(--accent),var(--accent2),var(--accent),var(--accent2));
+  background-size: 300% 300%; z-index: 0; filter: blur(16px); opacity: 0.7;
+  animation: neonFlow 3s linear infinite;
+}
+.member .photo, .member .meta { position: relative; z-index: 1; }
+.member:hover { transform: translateY(-10px); box-shadow: 0 22px 52px rgba(0,216,255,0.2); }
+.member .photo img { width: 100%; height: 240px; object-fit: contain; transition: transform .5s; }
+.member:hover img { transform: scale(1.1) rotate(-2deg); }
+.member .meta { text-align: center; padding: 16px; }
+.member h3 { margin-bottom: 6px; font-size: 1.15rem; }
+.member p.role { color: var(--accent2); font-weight: 600; margin-bottom: 10px; }
+.socials { display: flex; justify-content: center; gap: 10px; }
+.socials a {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  border: 1px solid rgba(0,216,255,0.1); color: var(--text-light); transition: all .3s;
+}
+.socials a:hover { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: #000; transform: translateY(-4px) scale(1.08); }
+
+/* Contact Section */
+.contact-wrap { max-width: 740px; margin: 0 auto; }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 14px; border-radius: 14px; margin-bottom: 14px;
+  background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-light);
+  font-size: 1rem; transition: box-shadow .3s;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; box-shadow: 0 0 14px rgba(0,216,255,0.15); }
+.contact-form button {
+  display: inline-block; padding: 14px 24px; border-radius: 14px; border: none;
+  background: linear-gradient(90deg,var(--accent),var(--accent2)); color: #000; font-weight: 700; cursor: pointer;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.contact-form button::before {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(120deg,var(--accent),var(--accent2),var(--accent),var(--accent2));
+  background-size: 300% 300%; filter: blur(14px); opacity: 0.7; z-index: -1; animation: neonFlow 3s linear infinite; border-radius: 14px;
+}
+.contact-form button:hover { transform: translateY(-4px); box-shadow: 0 0 36px var(--accent),0 0 56px var(--accent2),0 0 80px var(--accent2); }
+
+/* Back to Top */
+#backToTop { position: fixed; right: 22px; bottom: 22px; width: 50px; height: 50px; border: none; border-radius: 12px;
+  background: linear-gradient(90deg,var(--accent),var(--accent2)); color: #000; font-weight: 700; cursor: pointer;
+  box-shadow: 0 12px 40px rgba(0,216,255,0.18); opacity: 0; pointer-events: none; transition: opacity .4s ease, transform .3s;
+}
+#backToTop.show { opacity: 1; pointer-events: auto; box-shadow: 0 0 28px var(--accent),0 0 56px var(--accent2); }
+#backToTop:hover { transform: translateY(-4px) scale(1.08); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Neon animation keyframes */
+@keyframes neonFlow { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+
+/* Responsive */
+@media(max-width:900px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; text-align: center; padding: 32px; }
+  .hero-right { justify-self: center; }
+  nav { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<!-- Loader -->
+<div id="site-loader">
+  <div class="loader-box">
+    <div class="loader-logo">G5</div>
+    <div class="loader-text">Loading...</div>
+  </div>
+</div>
+
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+<div class="page">
+  <nav>
+    <div class="brand"><div class="logo">G5</div><h3>Group 5</h3></div>
+    <div class="nav-links"><a href="#team">Team</a><a href="#contact">Contact</a></div>
+    <button id="themeToggle" class="mode-toggle" aria-pressed="false" aria-label="Toggle theme">🌗</button>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-left">
+      <span class="eyebrow">BAB'Y BOYZ</span>
+      <h1>Group 5 — <span style="color:var(--accent2)">BABY BOYZ</span> Portfolio</h1>
+      <p>Creators, designers, and developers passionate about polished experiences. Browse our team or get in touch.</p>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+    </div>
+    <div class="hero-right">
+      <div class="photo-frame">
+        <div class="frame-card">
+          <img src="https://i.imgur.com/9Udkhw9.png" alt="Prince Tom Villanueva" loading="lazy">
+          <button class="btn-ghost view-btn" onclick="scrollAndOpen('Prince Tom Villanueva','prince.html')">View</button>
+        </div>
+        <div class="frame-card">
+          <img src="https://i.imgur.com/gEVc8cZ.png" alt="Renato Tano" loading="lazy">
+          <button class="btn-ghost view-btn" onclick="scrollAndOpen('Renato Tano','renato.html')">View</button>
+        </div>
+        <div class="frame-card">
+          <img src="https://i.imgur.com/E1k5QtV.png" alt="Frence Owen Cabasa" loading="lazy">
+          <button class="btn-ghost view-btn" onclick="scrollAndOpen('Frence Owen Cabasa','frence.html')">View</button>
+        </div>
+        <div class="frame-card">
+          <img src="https://i.imgur.com/4sTTZtV.png" alt="Gyan Orbillo" loading="lazy">
+          <button class="btn-ghost view-btn" onclick="scrollAndOpen('Gyan Orbillo','gyan.html')">View</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="team" class="section">
+    <h2 class="section-title">Our Team</h2>
+    <div class="team-grid">
+      <article class="member reveal">
+        <div class="photo"><img src="https://i.imgur.com/9Udkhw9.png" alt="Prince Tom Villanueva"></div>
+        <div class="meta"><h3>Prince Tom Villanueva</h3><p class="role">Leader</p>
+          <div class="socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="photo"><img src="https://i.imgur.com/gEVc8cZ.png" alt="Renato Tano"></div>
+        <div class="meta"><h3>Renato Tano</h3><p class="role">Co-Leader</p>
+          <div class="socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="photo"><img src="https://i.imgur.com/E1k5QtV.png" alt="Frence Owen Cabasa"></div>
+        <div class="meta"><h3>Frence Owen Cabasa</h3><p class="role">Designer</p></div>
+      </article>
+      <article class="member reveal">
+        <div class="photo"><img src="https://i.imgur.com/4sTTZtV.png" alt="Gyan Orbillo"></div>
+        <div class="meta"><h3>Gyan Orbillo</h3><p class="role">Developer</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-wrap">
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<button id="backToTop">↑</button>
+
+<script>
+(() => {
+  const loader = document.getElementById('site-loader');
+  window.addEventListener('load', () => loader.classList.add('hide'));
+
+  const themeBtn = document.getElementById('themeToggle');
+  document.body.classList.remove('light-mode');
+  themeBtn.setAttribute('aria-pressed', false);
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    themeBtn.setAttribute('aria-pressed', document.body.classList.contains('light-mode'));
+  });
+
+  const back = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => { window.scrollY > 400 ? back.classList.add('show') : back.classList.remove('show'); });
+  back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.2 });
+  revealEls.forEach(el => obs.observe(el));
+
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+  const particles = Array.from({ length: 180 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2 + 1.5,
+    dx: (Math.random() - 0.5) * 0.5,
+    dy: (Math.random() - 0.5) * 0.5
+  }));
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const color = getComputedStyle(document.body).getPropertyValue('--accent2');
+    ctx.shadowBlur = 6; ctx.shadowColor = color.trim();
+    particles.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      if(p.x > w) p.x = 0; if(p.x < 0) p.x = w;
+      if(p.y > h) p.y = 0; if(p.y < 0) p.y = h;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = color.trim(); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+
+  window.scrollAndOpen = function(name, url){
+    const members = document.querySelectorAll('.member');
+    let memberFound = false;
+    members.forEach(m => {
+      if(m.querySelector('h3').textContent === name){
+        memberFound = true;
+        m.scrollIntoView({behavior:'smooth', block:'center'});
+        m.classList.add('highlight');
+        setTimeout(()=>m.classList.remove('highlight'),1500);
+      }
+    });
+    if(memberFound){ setTimeout(()=>{ window.location.href = url; },800); }
+  }
+})();
+</script>
+</body>
+</html>
